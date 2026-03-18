@@ -72,7 +72,6 @@ void setup() {
   pinMode(GREEN, OUTPUT);
   pinMode(BUZZER, OUTPUT);
   digitalWrite(BUZZER, LOW);
-
   // OLED ekran
   if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
     Serial.println("SSD1306 OLED error!");
@@ -94,6 +93,16 @@ void setup() {
     Serial.print(".");
   }
   Serial.println("\nWiFi connected! IP: " + WiFi.localIP().toString());
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setCursor(0,0);
+  display.println("WiFi Connected!");
+
+  display.println("IP Address:");
+  display.println(WiFi.localIP());
+
+  display.display();
+  delay(10000); // 5 saniyə göstər
 
   // Web server
   server.on("/", [](){
